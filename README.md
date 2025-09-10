@@ -55,4 +55,4 @@ A secure and robust online voting system built with Spring Boot that allows user
 ### Clone the Repository
 ```bash
 git clone  https://github.com/vishnu-vardhan-chary/VoteEasy.git
-cd voteeasy-backend
+cd VoteEasy-Backend
