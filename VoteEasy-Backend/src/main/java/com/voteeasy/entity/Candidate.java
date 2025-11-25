@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b44b08 (updated features)
 package com.voteeasy.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -34,8 +38,16 @@ public class Candidate {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "election_id")
+<<<<<<< HEAD
     @JsonIgnore // Break circular reference
     private Election election;
     
     private Integer voteCount = 0;
 }
+=======
+    @JsonIgnore
+    private Election election;
+    
+    private Integer voteCount = 0;
+}
+>>>>>>> 6b44b08 (updated features)

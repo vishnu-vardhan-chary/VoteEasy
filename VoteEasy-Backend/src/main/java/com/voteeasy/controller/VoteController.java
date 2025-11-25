@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b44b08 (updated features)
 package com.voteeasy.controller;
 
 import java.util.HashMap;
@@ -22,6 +26,10 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b44b08 (updated features)
 @RestController
 @RequestMapping("/api/votes")
 @RequiredArgsConstructor

@@ -12,6 +12,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+<<<<<<< HEAD
+=======
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+>>>>>>> 6b44b08 (updated features)
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,7 +25,10 @@ import lombok.RequiredArgsConstructor;
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
+<<<<<<< HEAD
    // private final UserDetailsService userDetailsService;
+=======
+>>>>>>> 6b44b08 (updated features)
     private final JwtRequestFilter jwtRequestFilter;
 
     @Bean
@@ -35,12 +44,24 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+<<<<<<< HEAD
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(authz -> authz
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/votes/**").authenticated() // Allow any authenticated user to access votes
                 .requestMatchers("/api/elections/**").permitAll() // Allow public access to view elections
+=======
+            .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Add this line
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(authz -> authz
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/elections/**").permitAll()
+                .requestMatchers("/api/images/**").permitAll()
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/users/**").authenticated()
+                .requestMatchers("/api/votes/**").authenticated()
+>>>>>>> 6b44b08 (updated features)
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session
@@ -50,4 +71,29 @@ public class SecurityConfig {
 
         return http.build();
     }
+<<<<<<< HEAD
+=======
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.addAllowedOrigin("http://localhost:3000");
+        configuration.addAllowedOrigin("http://localhost:3001");
+        configuration.addAllowedOrigin("http://192.168.1.233:3001/");
+        configuration.addAllowedOrigin("http://127.0.0.1:3001");
+        configuration.addAllowedMethod("GET");
+        configuration.addAllowedMethod("POST");
+        configuration.addAllowedMethod("PUT");
+        configuration.addAllowedMethod("DELETE");
+        configuration.addAllowedMethod("OPTIONS");
+        configuration.addAllowedMethod("PATCH");
+        configuration.addAllowedHeader("*");
+        configuration.setAllowCredentials(true);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", configuration);
+        return source;
+    }
+>>>>>>> 6b44b08 (updated features)
 }

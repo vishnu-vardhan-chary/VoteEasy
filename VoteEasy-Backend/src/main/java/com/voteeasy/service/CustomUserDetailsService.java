@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b44b08 (updated features)
 package com.voteeasy.service;
 
 import com.voteeasy.entity.User;

@@ -1,0 +1,492 @@
+/* Custom Styles for VoteEasy */
+:root {
+  --primary-color: #0d6efd;
+  --success-color: #198754;
+  --info-color: #0dcaf0;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+}
+
+.App {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.main-content {
+  min-height: calc(100vh - 76px);
+}
+
+/* Navbar Enhancements */
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.navbar-nav .nav-link.active {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Card Enhancements */
+.card {
+  border: none;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-statistic {
+  border-left: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.election-card {
+  transition: all 0.2s ease-in-out;
+}
+
+.election-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #0a58ca 100%) !important;
+}
+
+/* Button Enhancements */
+.btn {
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Badge Enhancements */
+.badge {
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+/* Form Enhancements */
+.form-control, .form-select {
+  border-radius: 0.375rem;
+  border: 1px solid #dee2e6;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Loading Spinner */
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Table Enhancements */
+.table th {
+  border-top: none;
+  font-weight: 600;
+  background-color: #f8f9fa;
+}
+
+/* Alert Enhancements */
+.alert {
+  border: none;
+  border-radius: 0.375rem;
+  border-left: 4px solid;
+}
+
+.alert-success {
+  border-left-color: var(--success-color);
+}
+
+.alert-danger {
+  border-left-color: var(--danger-color);
+}
+
+.alert-warning {
+  border-left-color: var(--warning-color);
+}
+
+.alert-info {
+  border-left-color: var(--info-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  .card-statistic .fs-1 {
+    font-size: 1.5rem !important;
+  }
+  
+  .navbar-collapse {
+    margin-top: 1rem;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Status Indicators */
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.status-ongoing {
+  background-color: var(--success-color);
+  animation: pulse 2s infinite;
+}
+
+.status-upcoming {
+  background-color: var(--info-color);
+}
+
+.status-completed {
+  background-color: var(--secondary-color);
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Candidate Cards */
+.candidate-card {
+  border: 2px solid transparent;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.candidate-card:hover {
+  border-color: var(--primary-color);
+  background-color: #f8f9ff;
+}
+
+.candidate-card.selected {
+  border-color: var(--success-color);
+  background-color: #d1edff;
+}
+
+/* Vote Progress Bars */
+.vote-progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e9ecef;
+  overflow: hidden;
+}
+
+.vote-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+  transition: width 0.3s ease-in-out;
+}
+
+/* Additional styles for the enhanced components */
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Sticky sidebar for forms */
+.sticky-top {
+  position: sticky;
+  z-index: 1020;
+}
+
+/* Card hover effects for election cards */
+.election-card {
+  transition: all 0.3s ease;
+}
+
+.election-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Form enhancements */
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+}
+
+/* Badge enhancements */
+.badge {
+  font-size: 0.7em;
+  font-weight: 500;
+}
+
+/* Table enhancements */
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Alert enhancements */
+.alert {
+  border: none;
+  border-left: 4px solid;
+}
+
+.alert-success {
+  border-left-color: var(--success-color);
+  background-color: #d1edff;
+}
+
+.alert-danger {
+  border-left-color: var(--danger-color);
+  background-color: #f8d7da;
+}
+
+.alert-warning {
+  border-left-color: var(--warning-color);
+  background-color: #fff3cd;
+}
+
+.alert-info {
+  border-left-color: var(--info-color);
+  background-color: #d1ecf1;
+}
+
+/* Button group spacing */
+.btn-group-sm > .btn, .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .btn-sm {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Loading states */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Custom scrollbar for dropdowns */
+.dropdown-menu {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Card header enhancements */
+.card-header {
+  font-weight: 600;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+}
+
+/* Status indicators */
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.status-ongoing {
+  background-color: var(--success-color);
+  animation: pulse 2s infinite;
+}
+
+.status-upcoming {
+  background-color: var(--info-color);
+}
+
+.status-completed {
+  background-color: var(--secondary-color);
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Form validation styles */
+.is-invalid {
+  border-color: var(--danger-color);
+}
+
+.is-valid {
+  border-color: var(--success-color);
+}
+
+/* Custom file input */
+.custom-file-input:focus ~ .custom-file-label {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+
+/* Footer Responsive Styles */
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+
+/* Hover Effects */
+.hover-text-white:hover {
+  color: #fff !important;
+}
+
+/* Smooth Transitions */
+footer a {
+  transition: all 0.2s ease-in-out;
+}
+
+footer .bi {
+  transition: transform 0.2s ease-in-out;
+}
+
+footer .bi:hover {
+  transform: scale(1.1);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  footer .row.py-4 {
+    padding: 2rem 0 !important;
+  }
+  
+  footer .col-6 {
+    margin-bottom: 1.5rem;
+  }
+  
+  footer h6 {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Center align on mobile */
+  .text-md-end {
+    text-align: center !important;
+  }
+  
+  /* Stack badges on mobile */
+  .d-flex.justify-content-md-end {
+    justify-content: center !important;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 576px) {
+  footer .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  footer .col-6 {
+    width: 50%;
+    float: left;
+  }
+  
+  /* Ensure proper spacing on very small screens */
+  footer .mb-4 {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  footer .container {
+    max-width: 1140px;
+  }
+}
+
+/* Footer link styling */
+footer .list-unstyled li {
+  margin-bottom: 0.5rem;
+}
+
+footer .text-muted {
+  opacity: 0.8;
+}
+
+footer .text-muted:hover {
+  opacity: 1;
+}
+
+

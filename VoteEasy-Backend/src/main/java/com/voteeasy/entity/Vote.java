@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6b44b08 (updated features)
 package com.voteeasy.entity;
 
 import java.time.LocalDateTime;
@@ -34,12 +38,20 @@ public class Vote {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "voter_id")
+<<<<<<< HEAD
     @JsonIgnore // Break circular reference
+=======
+    @JsonIgnore
+>>>>>>> 6b44b08 (updated features)
     private User voter;
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "election_id")
+<<<<<<< HEAD
     @JsonIgnore // Break circular reference
+=======
+    @JsonIgnore
+>>>>>>> 6b44b08 (updated features)
     private Election election;
     
     @ManyToOne(fetch = FetchType.LAZY)

@@ -19,7 +19,11 @@
 @REM ----------------------------------------------------------------------------
 
 @REM ----------------------------------------------------------------------------
+<<<<<<< HEAD
 @REM Apache Maven Wrapper startup batch script, version 3.3.3
+=======
+@REM Apache Maven Wrapper startup batch script, version 3.3.4
+>>>>>>> 6b44b08 (updated features)
 @REM
 @REM Optional ENV vars
 @REM   MVNW_REPOURL - repo url base for downloading maven distribution
